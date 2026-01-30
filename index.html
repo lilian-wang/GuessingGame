@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="author" content="Lilian">
+        <title>Guessing Game</title>
+    </head>
+    <body>
+        <p id="gameOutput"></p>
+        <script type="text/javascript">
+            // Staging Area: declare all variables first
+            let randomNumber;
+            let playerChoice;
+            let numberGuesses;
+            let playAgain;
+            let playAgainLower;
+            let gameResultMessage;
+            let gameOutputMessage;
+            
+            do {
+                // Reset guess counter
+                numberGuesses = 0;
+
+                // Generate new random number
+                randomNumber = Math.floor(Math.random() * 10) + 1;
+
+                // Ask user to guess the number
+                playerChoice = Number(prompt('Guess a Number between 1 and 10.'));
+                numberGuesses++;
+
+                // Guessing loop
+                while (playerChoice !== randomNumber) {
+                    if (playerChoice > randomNumber) {
+                        playerChoice = Number(prompt('Your guess was too high, guess again.'));
+                    } else {
+                        playerChoice = Number(prompt('Your guess was too low, guess again.'));
+                    }
+
+                    numberGuesses++;
+                }
+
+                // Correct guess message
+                gameResultMessage = `You guessed it in ${numberGuesses} guesses!`;
+                prompt(gameResultMessage);
+
+                // Ask to play again
+                playAgain = prompt('Would you like to play again, Yes or No?');
+                
+                if (playAgain === null) {
+                    playAgainLower = 'no';
+                } else {
+                    playAgainLower = playAgain.toLowerCase();
+                }
+            } while (playAgainLower === 'yes');
+
+            // Display results
+            gameOutputMessage = `Random number is ${randomNumber}.<br>` + gameResultMessage;
+            document.getElementById("gameOutput").innerHTML = gameOutputMessage;
+            console.log(gameOutputMessage.replace('<br>', '\n'));
+        </script>
+    </body>
+</html>
